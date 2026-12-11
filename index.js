@@ -47,14 +47,14 @@ let userModel = mongoose.model("users",userSchema);
 app.post("/register",(req,res)=>{
     let body = req.body;
     userModel.create(body)
-    .then(()=>console.log("User Registered"))
-    .catch((err)=>console.log(err))
+    .then(()=>res.send("User Registered"))
+    .catch((err)=>res.send(err))
 })
 
 app.get("/users",(req,res)=>{
     userModel.find()
-    .then((data)=>console.log(data))
-    .catch((err)=>console.log(err))
+    .then((data)=>res.send(data))
+    .catch((err)=>res.send(err))
 })
 
 mongoose.connect(process.env.MONGO_URI)
